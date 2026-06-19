@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>캔들의 탄생 시각화 퀴즈</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; padding: 20px; line-height: 1.6; max-width: 600px; margin: 0 auto; background-color: #f4f7f6; }
+        .question { margin-top: 25px; font-weight: bold; font-size: 1.1em; }
+        .candle-box { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+        
+        /* 캔들 디자인 */
+        .candle { width: 30px; height: 60px; border: 1px solid #333; position: relative; }
+        .wick { position: absolute; left: 14px; top: -15px; width: 2px; height: 90px; background: #333; z-index: -1; }
+        .red { background-color: #ff4d4d; }
+        .blue { background-color: #3399ff; }
+
+        .options button { display: block; width: 100%; padding: 12px; margin: 5px 0; cursor: pointer; border: 1px solid #ccc; border-radius: 8px; background: #fff; transition: 0.2s; }
+        .options button:hover { background: #e0e0e0; }
+        #result { margin-top: 20px; font-weight: bold; color: #333; font-size: 1.2em; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <h2>🕯️ 캔들의 탄생: 실전 테스트</h2>
+    <div id="quiz-container"></div>
+    <button onclick="checkAnswers()" style="display: block; width: 100%; padding: 15px; margin-top: 20px; cursor: pointer; background: #333; color: white; border: none; border-radius: 8px;">결과 확인하기</button>
+    <div id="result"></div>
+
+    <script>
+        const quizData = [
+            {
+                q: "1. 캔들 하나를 구성하는 핵심 가격 4가지가 아닌 것은?",
+                options: ["시가", "종가", "고가", "거래량"],
+                correct: 3
+            },
+            {
+                q: "2. 다음 중 '양봉(매수 승리)'을 나타내는 색상은 무엇인가요?",
+                options: ["<div class='candle-box'><div class='candle red'><div class='wick'></div></div> 빨간색 캔들</div>", 
+                          "<div class='candle-box'><div class='candle blue'><div class='wick'></div></div> 파란색 캔들</div>"],
+                correct: 0
+            },
+            {
+                q: "3. '종가가 시가보다 낮게 끝난 날'에 만들어지는 캔들은?",
+                options: ["<div class='candle-box'><div class='candle red'><div class='wick'></div></div> 양봉</div>", 
+                          "<div class='candle-box'><div class='candle blue'><div class='wick'></div></div> 음봉</div>"],
+                correct: 1
+            },
+            {
+                q: "4. 위아래로 길게 뻗은 이 선은 무엇인가요?<br><div class='candle-box'><div class='candle red'><div class='wick'></div></div> (가운데 막대를 제외한 위아래 선)</div>",
+                options: ["몸통", "꼬리", "시가", "종가"],
+                correct: 1
+            }
+        ];
+
+        const container = document.getElementById('quiz-container');
+        quizData.forEach((item, index) => {
+            let html = `<div class="question">${item.q}</div><div class="options">`;
+            item.options.forEach((opt, optIndex) => {
+                html += `<button onclick="selectOption(${index}, ${optIndex})" id="btn-${index}-${optIndex}">${opt}</button>`;
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+
+        let userAnswers = {};
+        function selectOption(qIndex, oIndex) {
+            userAnswers[qIndex] = oIndex;
+            document.querySelectorAll(`button[id^="btn-${qIndex}-"]`).forEach(btn => btn.style.backgroundColor = '#fff');
+            document.getElementById(`btn-${qIndex}-${oIndex}`).style.backgroundColor = '#d1e7dd';
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            quizData.forEach((item, index) => {
+                if(userAnswers[index] === item.correct) score++;
+            });
+            document.getElementById('result').innerText = `최종 점수: ${score} / 4점`;
+        }
+    </script>
+</body>
+</html>
